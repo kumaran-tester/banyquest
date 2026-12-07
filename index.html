@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#11132a">
+<title>EduSpark — Make Learning Your Superpower</title>
+<meta name="description" content="Live online learning for curious young minds. Explore English, phonics, maths, science and creative classes with EduSpark.">
+<meta property="og:title" content="EduSpark — Make Learning Your Superpower">
+<meta property="og:description" content="Small groups. Big confidence. Book a free demo class.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://checkout.razorpay.com/v1/checkout.js">
+$("#pstart").min=new Date().toISOString().slice(0,10);
+$("#pstart").setAttribute("min",new Date().toISOString().slice(0,10));
+document.querySelectorAll("[data-select-plan]").forEach(a=>a.addEventListener("click",()=>$("#pplan").value=a.dataset.selectPlan));
+$("#payForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const data=Object.fromEntries(new FormData(e.currentTarget).entries());
+ const prices={Monthly:1999,Quarterly:5499};
+ const date=data.startDate;
+ const localStart=new Date(`${date}T${data.startTime}:00+05:30`).toISOString();
+ const student={name:data.name,email:data.email,phone:data.phone,course:data.course,plan:data.plan,startTime:localStart};
+ if(!confirm(`Proceed to Razorpay checkout for ₹${prices[data.plan].toLocaleString("en-IN")} (${data.plan})?`))return;
+ await startPayment(student,prices[data.plan]);
+});
+</script>
+<style>
+:root{--ink:#17182f;--muted:#686b80;--purple:#7158e8;--violet:#9b7cff;--lime:#d9f36a;--pink:#ff9bc7;--cream:#fffdf7;--line:#e9e8f1;--white:#fff;--shadow:0 24px 70px #29244a18}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"DM Sans",sans-serif;color:var(--ink);background:var(--cream);overflow-x:hidden}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(1160px,calc(100% - 44px));margin:auto}.nav{height:82px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;background:#fffdf7e8;backdrop-filter:blur(18px);border-bottom:1px solid #eae8f1}.brand{display:flex;align-items:center;gap:10px;font:800 24px Manrope}.brandmark{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,#7158e8,#a78bfa);display:grid;place-items:center;color:white;font-size:20px;box-shadow:0 8px 20px #7158e844}.brand span{color:var(--purple)}.links{display:flex;gap:28px;align-items:center;font-size:14px;font-weight:700;color:#55566d}.links a:hover{color:var(--purple)}.btn{border:0;border-radius:999px;padding:14px 22px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:9px;transition:.25s transform,.25s box-shadow,.25s background}.btn:hover{transform:translateY(-3px);box-shadow:0 12px 28px #7158e833}.primary{background:var(--purple);color:white}.dark{background:var(--ink);color:white}.lime{background:var(--lime);color:var(--ink)}.outline{border:1px solid #dcd9ed;background:white;color:var(--ink)}.menu{display:none;background:white;border:1px solid var(--line);border-radius:12px;padding:9px}.hero{padding:78px 0 64px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 75% 15%,#e9e2ff 0,transparent 37%),radial-gradient(ellipse at 4% 85%,#eff7c8 0,transparent 28%),var(--cream)}.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:50px}.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:30px;background:#f0edff;color:#654bd8;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.hero h1{font:800 clamp(44px,6vw,76px)/1.04 Manrope;letter-spacing:-.06em;margin:22px 0}.hero h1 em{font-style:normal;color:var(--purple);position:relative}.hero p{font-size:18px;line-height:1.75;color:var(--muted);max-width:540px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0}.micro{font-size:12px;color:#77788c}.visual{min-height:470px;position:relative;display:grid;place-items:center}.blob{width:min(410px,90%);aspect-ratio:1;border-radius:38% 62% 59% 41% / 42% 38% 62% 58%;background:linear-gradient(145deg,#b9a8ff,#8068eb);position:absolute;transform:rotate(-8deg);animation:morph 9s ease-in-out infinite alternate}.visual-card{position:relative;z-index:2;width:78%;background:#fff;border:1px solid #ffffffa8;border-radius:28px;padding:22px;box-shadow:0 28px 70px #473b9140;transform:rotate(3deg);animation:float 5s ease-in-out infinite}.visual-top{display:flex;justify-content:space-between;align-items:center}.avatar-row{display:flex}.avatar{width:36px;height:36px;border-radius:50%;border:3px solid white;margin-left:-7px;background:#ffd6e8;display:grid;place-items:center}.avatar:first-child{margin-left:0}.lesson{margin:20px 0 14px;padding:18px;border-radius:18px;background:#f4f1ff}.lesson small{color:#777}.lesson strong{display:block;font:800 20px Manrope;margin:8px 0}.progress{height:8px;border-radius:9px;background:#e2def5;overflow:hidden}.progress i{display:block;width:72%;height:100%;background:var(--purple);border-radius:9px}.floating{position:absolute;z-index:3;background:white;border-radius:17px;padding:13px 16px;box-shadow:var(--shadow);font-size:13px;font-weight:800}.float-a{top:55px;right:0;animation:float 4s ease-in-out infinite}.float-b{bottom:48px;left:0;animation:float 5s ease-in-out infinite reverse}.spark{font-size:22px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:36px}.stat{background:#fff;border:1px solid var(--line);border-radius:17px;padding:17px;text-align:center}.stat b{font:800 24px Manrope;display:block}.stat span{font-size:12px;color:var(--muted)}section{padding:90px 0}.section-head{text-align:center;max-width:670px;margin:0 auto 42px}.kicker{color:var(--purple);font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:800}.section-head h2{font:800 clamp(32px,4vw,48px)/1.12 Manrope;letter-spacing:-.045em;margin:12px 0}.section-head p{color:var(--muted);line-height:1.7}.course-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.course{background:#fff;border:1px solid var(--line);border-radius:24px;padding:23px;transition:.3s transform,.3s box-shadow;position:relative;overflow:hidden}.course:hover{transform:translateY(-8px);box-shadow:var(--shadow)}.course-icon{width:54px;height:54px;border-radius:17px;display:grid;place-items:center;font-size:27px;margin-bottom:20px}.course h3{font:800 21px Manrope;margin:8px 0}.course p{color:var(--muted);font-size:14px;line-height:1.7;min-height:72px}.course .meta{font-size:12px;font-weight:800;color:#777;margin:16px 0}.course a{font-size:13px;color:var(--purple);font-weight:800}.bg-purple{background:#f2eeff}.bg-pink{background:#fff0f6}.bg-lime{background:#f3f8dc}.bg-blue{background:#eaf4ff}.bg-orange{background:#fff1e5}.bg-mint{background:#e7f8f1}.difference{background:#17182f;color:white;position:relative;overflow:hidden}.difference .section-head p{color:#b9b9ca}.diff-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.diff{border:1px solid #ffffff20;background:#ffffff09;padding:24px;border-radius:20px}.diff .ico{font-size:26px}.diff h3{font:700 18px Manrope}.diff p{color:#b9b9ca;font-size:14px;line-height:1.7}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.step{padding:28px;border-radius:22px;background:#fff;border:1px solid var(--line)}.num{width:42px;height:42px;border-radius:14px;background:var(--lime);display:grid;place-items:center;font-weight:900}.step h3{font:800 19px Manrope}.step p{color:var(--muted);font-size:14px;line-height:1.7}.demo{background:linear-gradient(130deg,#f0edff,#fff5f9);border-radius:30px;padding:46px;display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}.demo h2{font:800 clamp(30px,4vw,46px)/1.1 Manrope;letter-spacing:-.04em}.demo p{color:var(--muted);line-height:1.7}.demo-list{list-style:none;padding:0;display:grid;gap:12px}.demo-list li:before{content:"✓";color:#5b49cf;font-weight:900;margin-right:10px}.form-card{background:#fff;border-radius:24px;padding:26px;box-shadow:var(--shadow)}.form-card h3{font:800 21px Manrope;margin:0 0 18px}.field{display:grid;gap:7px;margin-bottom:13px}.field label{font-size:12px;font-weight:800;color:#5e6075}.field input,.field select,.field textarea{width:100%;border:1px solid #e2e0ec;border-radius:12px;padding:13px 14px;outline:none;background:#fff;color:var(--ink)}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--purple);box-shadow:0 0 0 3px #7158e81a}.field textarea{min-height:85px;resize:vertical}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form-note{font-size:11px;color:#89899a;line-height:1.5}.video-panel{min-height:290px;border-radius:24px;background:linear-gradient(135deg,#2c275b,#8168e9);display:grid;place-items:center;color:white;text-align:center;padding:24px;position:relative;overflow:hidden}.play{width:74px;height:74px;border-radius:50%;background:var(--lime);color:var(--ink);display:grid;place-items:center;font-size:26px;margin:0 auto 14px;box-shadow:0 10px 35px #0003}.video-panel small{opacity:.8}.testimonials{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.quote{background:#fff;border:1px solid var(--line);border-radius:22px;padding:23px}.stars{color:#f2a93b;letter-spacing:3px}.quote p{font-size:14px;line-height:1.75;color:#56586d}.person{font-weight:800;font-size:13px}.person small{display:block;color:#8b8b9b;font-weight:500;margin-top:4px}.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.plan{background:white;border:1px solid var(--line);border-radius:22px;padding:25px}.plan.featured{border:2px solid var(--purple);box-shadow:var(--shadow);transform:translateY(-8px)}.plan h3{font:800 20px Manrope}.price{font:800 36px Manrope;margin:16px 0}.price small{font:500 13px "DM Sans";color:var(--muted)}.plan ul{padding-left:18px;color:var(--muted);font-size:14px;line-height:2}.faq{max-width:800px;margin:auto}.faq details{background:white;border:1px solid var(--line);border-radius:15px;padding:18px 20px;margin:10px 0}.faq summary{font-weight:800;cursor:pointer;list-style:none}.faq summary:after{content:"＋";float:right;color:var(--purple)}.faq details[open] summary:after{content:"−"}.faq p{color:var(--muted);line-height:1.7;font-size:14px}.final-cta{background:var(--lime);border-radius:28px;padding:44px;text-align:center}.final-cta h2{font:800 clamp(30px,4vw,46px) Manrope;letter-spacing:-.04em;margin:0 0 12px}.final-cta p{color:#51543c}.footer{background:#17182f;color:white;padding:58px 0 25px}.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.3fr;gap:28px}.footer p,.footer a{color:#b9b9ca;font-size:13px;line-height:1.9}.footer h4{font:800 14px Manrope}.footer a{display:block}.foot-bottom{border-top:1px solid #ffffff20;margin-top:38px;padding-top:20px;color:#a6a6ba;font-size:12px;display:flex;justify-content:space-between;gap:15px}.wa{position:fixed;right:22px;bottom:22px;z-index:60;width:58px;height:58px;border-radius:50%;background:#20c66a;color:white;display:grid;place-items:center;font-size:25px;box-shadow:0 12px 30px #20c66a55;transition:.2s}.wa:hover{transform:translateY(-4px)}.toast{position:fixed;left:50%;bottom:25px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#17182f;color:white;padding:13px 18px;border-radius:12px;z-index:100;transition:.3s;max-width:90vw;font-size:13px}.toast.show{opacity:1;transform:translate(-50%,0)}.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:none}@keyframes float{0%,100%{translate:0 0}50%{translate:0 -13px}}@keyframes morph{0%{border-radius:38% 62% 59% 41% / 42% 38% 62% 58%}100%{border-radius:60% 40% 35% 65% / 55% 58% 42% 45%;transform:rotate(8deg)}}@media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:12px}.visual{min-height:390px}.course-grid,.diff-grid,.steps,.testimonials,.pricing-grid{grid-template-columns:repeat(2,1fr)}.demo{grid-template-columns:1fr}.foot-grid{grid-template-columns:1fr 1fr}}@media(max-width:650px){.wrap{width:min(100% - 30px,1160px)}.nav{height:70px}.menu{display:block}.links{display:none;position:absolute;top:69px;left:0;right:0;background:var(--cream);padding:22px;flex-direction:column;align-items:stretch;border-bottom:1px solid var(--line)}.links.open{display:flex}.links .btn{width:100%}.hero{padding:54px 0 40px}.hero h1{font-size:48px}.hero p{font-size:16px}.visual{min-height:330px}.visual-card{width:83%}.float-a{right:-3px;top:24px}.float-b{bottom:22px;left:-3px}.stats{grid-template-columns:repeat(2,1fr)}section{padding:66px 0}.course-grid,.diff-grid,.steps,.testimonials,.pricing-grid{grid-template-columns:1fr}.course p{min-height:0}.demo{padding:24px}.form-grid{grid-template-columns:1fr}.foot-grid{grid-template-columns:1fr 1fr}.foot-grid>div:first-child{grid-column:1/-1}.foot-bottom{flex-direction:column}.plan.featured{transform:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="nav">
+ <div class="wrap" style="display:flex;align-items:center;justify-content:space-between">
+  <a class="brand" href="#"><span class="brandmark">✦</span>edu<span>Spark</span></a>
+  <nav class="links" id="navlinks"><a href="#courses">Courses</a><a href="#why">Why EduSpark</a><a href="#demo">Free Demo</a><a href="#pricing">Pricing</a><a href="#enrol">Enrol</a><a href="#faq">FAQs</a><a class="btn primary" href="#demo">Book a free demo ↗</a></nav>
+  <button class="menu" id="menuBtn" aria-label="Open menu">☰</button>
+ </div>
+</header>
+<main>
+<section class="hero">
+ <div class="wrap hero-grid">
+  <div class="reveal">
+   <div class="eyebrow">✦ Big ideas start with a spark</div>
+   <h1>Make learning<br>their <em>superpower.</em></h1>
+   <p>Live, joyful online classes that turn curious kids into confident thinkers. Small groups, caring teachers and progress you can actually see.</p>
+   <div class="hero-actions"><a class="btn primary" href="#demo">Book a FREE demo <span>→</span></a><a class="btn outline" href="#how">Explore how it works</a></div>
+   <div class="micro">✦ No commitment &nbsp; ✦ Meet the teacher first &nbsp; ✦ Learn from home</div>
+   <div class="stats">
+    <div class="stat"><b>6</b><span>Kids per small group*</span></div><div class="stat"><b>1:1</b><span>Teacher attention</span></div><div class="stat"><b>Live</b><span>Interactive classes</span></div><div class="stat"><b>Fun</b><span>Built into learning</span></div>
+   </div>
+  </div>
+  <div class="visual reveal">
+   <div class="blob"></div>
+   <div class="visual-card">
+    <div class="visual-top"><b>Today's learning crew ✨</b><div class="avatar-row"><div class="avatar">👧</div><div class="avatar">👦</div><div class="avatar">🧒</div><div class="avatar">👩</div></div></div>
+    <div class="lesson"><small>LIVE CLASS · ENGLISH</small><strong>Speak with confidence!</strong><span style="font-size:12px;color:#777">Storytelling · 30 min</span><div class="progress" style="margin-top:15px"><i></i></div></div>
+    <div style="display:flex;justify-content:space-between;font-size:12px;color:#777"><span>✦ Your child is participating</span><b style="color:#5b49cf">Great progress!</b></div>
+   </div>
+   <div class="floating float-a">🌟 Learning can be magical</div><div class="floating float-b">🎨 Create · Explore · Grow</div>
+  </div>
+ </div>
+</section>
+<section id="courses">
+ <div class="wrap"><div class="section-head reveal"><div class="kicker">Find their spark</div><h2>One curious mind.<br>So many possibilities.</h2><p>Explore thoughtfully designed online programs that make every lesson engaging, practical and full of discovery.</p></div>
+ <div class="course-grid">
+  <article class="course reveal"><div class="course-icon bg-pink">🗣️</div><div class="meta">AGES 4–12 · COMMUNICATION</div><h3>English & Speaking</h3><p>Build vocabulary, fluency and the confidence to express ideas clearly in everyday life.</p><a href="#demo" data-course="English & Speaking">Explore this course →</a></article>
+  <article class="course reveal"><div class="course-icon bg-purple">🔤</div><div class="meta">AGES 3–7 · EARLY READING</div><h3>Phonics & Reading</h3><p>Discover letter sounds, blend words and build strong foundations for independent reading.</p><a href="#demo" data-course="Phonics & Reading">Explore this course →</a></article>
+  <article class="course reveal"><div class="course-icon bg-lime">🔢</div><div class="meta">AGES 5–14 · STEM</div><h3>Maths Adventures</h3><p>Make numbers click with visual learning, puzzles and real-world problem solving.</p><a href="#demo" data-course="Maths Adventures">Explore this course →</a></article>
+  <article class="course reveal"><div class="course-icon bg-blue">🔬</div><div class="meta">CLASSES 2–8 · STEM</div><h3>Science Explorers</h3><p>Ask big questions, run simple experiments and understand how the world works.</p><a href="#demo" data-course="Science Explorers">Explore this course →</a></article>
+  <article class="course reveal"><div class="course-icon bg-orange">🎨</div><div class="meta">AGES 4–12 · CREATIVITY</div><h3>Art & Creativity</h3><p>Experiment with colour, shape and technique while developing imagination and self-expression.</p><a href="#demo" data-course="Art & Creativity">Explore this course →</a></article>
+  <article class="course reveal"><div class="course-icon bg-mint">💻</div><div class="meta">AGES 8–16 · DIGITAL SKILLS</div><h3>Creative Coding</h3><p>Turn curiosity into projects with beginner-friendly logic, coding and digital creativity.</p><a href="#demo" data-course="Creative Coding">Explore this course →</a></article>
+ </div></div>
+</section>
+<section class="difference" id="why"><div class="wrap"><div class="section-head reveal"><div class="kicker" style="color:#c5b8ff">The EduSpark difference</div><h2>Seen. Heard. Encouraged.</h2><p>We make space for every learner to ask questions, try new things and grow at their own pace.</p></div>
+ <div class="diff-grid">
+  <div class="diff reveal"><div class="ico">👩‍🏫</div><h3>Teachers who inspire</h3><p>Warm, supportive educators who make complex ideas approachable and celebrate every little win.</p></div>
+  <div class="diff reveal"><div class="ico">👥</div><h3>Small-group learning</h3><p>Designed around participation, connection and personal attention—not one-way lectures.</p></div>
+  <div class="diff reveal"><div class="ico">📈</div><h3>Progress with purpose</h3><p>Clear learning goals and regular feedback help parents understand how their child is growing.</p></div>
+  <div class="diff reveal"><div class="ico">🎮</div><h3>Learning by doing</h3><p>Games, stories, challenges and projects turn each session into an active experience.</p></div>
+  <div class="diff reveal"><div class="ico">🏡</div><h3>Learn from anywhere</h3><p>Join live sessions from home with a laptop, tablet or phone and a reliable internet connection.</p></div>
+  <div class="diff reveal"><div class="ico">💛</div><h3>A safe space to grow</h3><p>We encourage curiosity, kindness and confidence. Every question is welcome here.</p></div>
+ </div></div></section>
+<section id="how"><div class="wrap"><div class="section-head reveal"><div class="kicker">A simple beginning</div><h2>Three steps to their next big thing.</h2><p>Getting started is easy. Let your child experience EduSpark before choosing a program.</p></div>
+ <div class="steps"><div class="step reveal"><div class="num">01</div><h3>Choose a free demo</h3><p>Tell us a little about your learner and choose the subject they're excited to explore.</p></div><div class="step reveal"><div class="num">02</div><h3>Meet the teacher</h3><p>Join a friendly sample session, experience the teaching style and ask every question.</p></div><div class="step reveal"><div class="num">03</div><h3>Start their journey</h3><p>Select a learning plan, complete payment and receive your class joining details by email.</p></div></div>
+ </div></section>
+<section id="demo"><div class="wrap"><div class="demo">
+ <div class="reveal"><div class="kicker">Their first class is on us</div><h2>Let them try it.<br>Let them love it.</h2><p>Book a no-pressure demo and discover the right learning path for your child. Our team will contact you to confirm a suitable time.</p><ul class="demo-list"><li>Free introductory session</li><li>Meet an EduSpark educator</li><li>Ask questions before enrolling</li><li>Personalised course recommendation</li></ul><div class="video-panel" style="margin-top:24px;min-height:160px"><div><div class="play">▶</div><b>See learning come alive</b><br><small>Add your own class preview video URL before launch</small></div></div></div>
+ <form class="form-card reveal" id="demoForm"><h3>Book your free demo ✨</h3>
+  <div class="field"><label for="dname">Parent / Guardian name *</label><input id="dname" name="name" required placeholder="Your full name"></div>
+  <div class="form-grid"><div class="field"><label for="dphone">WhatsApp number *</label><input id="dphone" name="phone" required inputmode="tel" pattern="[0-9+() -]{8,18}" placeholder="+91 98765 43210"></div><div class="field"><label for="demail">Email address</label><input id="demail" name="email" type="email" placeholder="you@example.com"></div></div>
+  <div class="form-grid"><div class="field"><label for="dage">Child's age / class</label><input id="dage" name="studentAge" placeholder="e.g. 8 years / Class 3"></div><div class="field"><label for="dcourse">Interested course *</label><select id="dcourse" name="course" required><option value="">Choose a course</option><option>English & Speaking</option><option>Phonics & Reading</option><option>Maths Adventures</option><option>Science Explorers</option><option>Art & Creativity</option><option>Creative Coding</option></select></div></div>
+  <div class="field"><label for="dmessage">Anything you'd like us to know?</label><textarea id="dmessage" name="message" placeholder="Learning goals, preferred time, questions..."></textarea></div>
+  <button class="btn primary" style="width:100%" type="submit">Request my free demo →</button><p class="form-note">By submitting, you agree that EduSpark may contact you about this enquiry. Your details are used only to respond to your request.</p>
+ </form>
+ </div></div></section>
+<section id="pricing"><div class="wrap"><div class="section-head reveal"><div class="kicker">Simple learning plans</div><h2>Choose a plan that grows with them.</h2><p>Start with a free demo. Final course fees and schedules can be confirmed by our team.</p></div>
+ <div class="pricing-grid">
+  <div class="plan reveal"><div class="kicker">Explore</div><h3>Monthly</h3><div class="price">₹1,999 <small>/ month*</small></div><p style="color:var(--muted);font-size:13px">A flexible way to get started.</p><ul><li>Live online classes</li><li>Small-group learning</li><li>Learning activities</li><li>Progress updates</li></ul><a class="btn outline" style="width:100%" href="#enrol" data-select-plan="Monthly">Choose monthly</a></div>
+  <div class="plan featured reveal"><div class="kicker">Most popular</div><h3>Quarterly</h3><div class="price">₹5,499 <small>/ 3 months*</small></div><p style="color:var(--muted);font-size:13px">Build a consistent learning rhythm.</p><ul><li>Everything in Monthly</li><li>Structured learning pathway</li><li>Regular progress review</li><li>Priority schedule selection</li></ul><a class="btn primary" style="width:100%" href="#enrol" data-select-plan="Quarterly">Choose quarterly</a></div>
+  <div class="plan reveal"><div class="kicker">Long-term growth</div><h3>Annual</h3><div class="price">Let's talk <small>/ custom</small></div><p style="color:var(--muted);font-size:13px">A longer-term plan for growing skills.</p><ul><li>Personalised learning plan</li><li>Consistent teacher support</li><li>Milestone progress reviews</li><li>Ask about annual savings</li></ul><button class="btn outline" style="width:100%" data-plan="Annual" data-amount="">Talk to our team</button></div>
+ </div><p class="form-note" style="text-align:center;margin-top:18px">*Illustrative starting prices for this starter build. Confirm actual fees, inclusions, taxes and refund policy before accepting payments.</p>
+ </div></section>
+<section id="enrol"><div class="wrap"><div class="section-head reveal"><div class="kicker">Ready to begin?</div><h2>Enrol and secure their place.</h2><p>Choose a learning plan, enter the student details and complete your payment securely through Razorpay.</p></div>
+ <div class="demo" style="max-width:900px;margin:auto">
+  <div class="reveal"><div class="kicker">Secure checkout</div><h2>One step closer to a brighter future.</h2><p>After the payment is verified, EduSpark will create a Zoom class meeting and email the joining details to the registered address.</p><ul class="demo-list"><li>Secure Razorpay checkout</li><li>Payment verification on our server</li><li>Zoom link sent by email after successful payment</li><li>Support follow-up if meeting creation is delayed</li></ul></div>
+  <form class="form-card reveal" id="payForm"><h3>Student enrolment</h3>
+   <div class="field"><label for="pname">Parent / Student name *</label><input id="pname" name="name" required placeholder="Full name"></div>
+   <div class="form-grid"><div class="field"><label for="pphone">Phone number *</label><input id="pphone" name="phone" required inputmode="tel" placeholder="+91 98765 43210"></div><div class="field"><label for="pemail">Email for Zoom link *</label><input id="pemail" name="email" type="email" required placeholder="you@example.com"></div></div>
+   <div class="field"><label for="pcourse">Course *</label><select id="pcourse" name="course" required><option value="">Choose course</option><option>English & Speaking</option><option>Phonics & Reading</option><option>Maths Adventures</option><option>Science Explorers</option><option>Art & Creativity</option><option>Creative Coding</option></select></div>
+   <div class="form-grid"><div class="field"><label for="pplan">Learning plan *</label><select id="pplan" name="plan" required><option value="Monthly">Monthly – ₹1,999</option><option value="Quarterly">Quarterly – ₹5,499</option></select></div><div class="field"><label for="pstart">Preferred class date *</label><input id="pstart" name="startDate" type="date" required></div></div>
+   <div class="field"><label for="ptime">Preferred start time (India)</label><select id="ptime" name="startTime"><option value="16:00">4:00 PM</option><option value="17:00">5:00 PM</option><option value="18:00">6:00 PM</option><option value="19:00">7:00 PM</option></select></div>
+   <button class="btn primary" type="submit" style="width:100%">Continue to secure payment →</button>
+   <p class="form-note">Displayed fees are sample values. Do not accept live payments until fees, schedule availability, cancellation and refund terms are approved and configured.</p>
+  </form>
+ </div></div></section>
+<section style="background:#f5f3ff"><div class="wrap"><div class="section-head reveal"><div class="kicker">Kind words, bright futures</div><h2>Little wins mean a lot.</h2><p>Use this space for verified parent feedback once EduSpark begins collecting testimonials.</p></div>
+ <div class="testimonials"><div class="quote reveal"><div class="stars">★★★★★</div><p>“Our child looks forward to the class and is much more willing to ask questions. The teacher makes learning feel encouraging.”</p><div class="person">Parent feedback <small>Replace with an approved parent testimonial</small></div></div><div class="quote reveal"><div class="stars">★★★★★</div><p>“The activities make concepts easier to understand. We appreciate the updates and the personal attention.”</p><div class="person">Parent feedback <small>Replace with an approved parent testimonial</small></div></div><div class="quote reveal"><div class="stars">★★★★★</div><p>“A positive online learning experience that balances fun with real learning goals.”</p><div class="person">Parent feedback <small>Replace with an approved parent testimonial</small></div></div></div></div></section>
+<section id="faq"><div class="wrap"><div class="section-head reveal"><div class="kicker">Good to know</div><h2>Questions parents ask.</h2></div><div class="faq reveal">
+ <details><summary>Which age groups can join EduSpark?</summary><p>The starter course catalogue is designed for learners aged approximately 3–16, depending on the subject. Confirm exact age eligibility with our team.</p></details>
+ <details><summary>How do online classes work?</summary><p>Students join a live session using a computer, tablet or phone with a camera, microphone and stable internet connection. Meeting details are shared after scheduling.</p></details>
+ <details><summary>Can my child attend a demo before paying?</summary><p>Yes. The demo enquiry form is free. Our team will contact you to confirm the course, date and time.</p></details>
+ <details><summary>How do I receive the Zoom link after payment?</summary><p>Once payment is successfully verified, the secure server integration creates a Zoom meeting and emails the joining link to the registered student email. If Zoom is temporarily unavailable, the team is notified to follow up.</p></details>
+ <details><summary>What payment methods are available?</summary><p>The website is prepared for Razorpay Checkout. Available payment methods depend on your activated Razorpay account and configuration.</p></details>
+ <details><summary>Can I ask a question before enrolling?</summary><p>Absolutely. Use the enquiry form or WhatsApp button and our team can help you choose a suitable course.</p></details>
+ </div></div></section>
+<section><div class="wrap"><div class="final-cta reveal"><h2>Ready to spark something wonderful?</h2><p>Start with one free demo. Discover what your child can do next.</p><a class="btn dark" href="#demo">Book a free demo ↗</a></div></div></section>
+</main>
+<footer class="footer"><div class="wrap"><div class="foot-grid">
+ <div><a class="brand" href="#" style="color:white"><span class="brandmark">✦</span>edu<span>Spark</span></a><p>Curiosity today. Confidence tomorrow.<br>Live online learning experiences for bright young minds.</p></div>
+ <div><h4>Explore</h4><a href="#courses">Our courses</a><a href="#why">Why EduSpark</a><a href="#pricing">Learning plans</a><a href="#demo">Free demo</a></div>
+ <div><h4>Information</h4><a href="#faq">FAQs</a><a href="mailto:hello@eduspark.in">Contact us</a><a href="#">Privacy policy</a><a href="#">Terms & conditions</a></div>
+ <div><h4>Let's talk</h4><p>Email: hello@eduspark.in<br>WhatsApp: +91 98765 43210<br><small>Replace demo contact details before launch.</small></p><a href="#demo">Send an enquiry →</a></div>
+ </div><div class="foot-bottom"><span>© <span id="year"></span> EduSpark. All rights reserved.</span><span>Made for curious minds ✦</span></div></div></footer>
+<a class="wa" id="waBtn" href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">☏</a>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s), toast=(m)=>{const t=$("#toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3600)};
+$("#year").textContent=new Date().getFullYear();
+$("#menuBtn").addEventListener("click",()=>$("#navlinks").classList.toggle("open"));
+$("#navlinks").querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>$("#navlinks").classList.remove("open")));
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");observer.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+const waNumber="919876543210";
+const waUrl=(message)=>`https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`;
+$("#waBtn").href=waUrl("Hello EduSpark! I would like to know more about your online classes.");
+document.querySelectorAll("[data-course]").forEach(a=>a.addEventListener("click",()=>$("#dcourse").value=a.dataset.course));
+document.querySelectorAll("[data-plan]").forEach(b=>b.addEventListener("click",()=>{
+ const message=`Hello EduSpark, I am interested in the ${b.dataset.plan} plan. Please share the course details and payment process.`;
+ window.open(waUrl(message),"_blank","noopener");
+}));
+$("#demoForm").addEventListener("submit",async e=>{
+ e.preventDefault();const data=Object.fromEntries(new FormData(e.currentTarget).entries());
+ const message=`EduSpark demo enquiry\nParent: ${data.name}\nPhone: ${data.phone}\nEmail: ${data.email||"Not provided"}\nAge/Class: ${data.studentAge||"Not provided"}\nCourse: ${data.course}\nMessage: ${data.message||"—"}`;
+ let emailSent=false;
+ try{const r=await fetch("/api/enquiry",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...data,type:"Demo class request"})});const j=await r.json();emailSent=Boolean(r.ok&&j.emailSent)}catch(_){}
+ window.open(waUrl(message),"_blank","noopener");
+ toast(emailSent?"Enquiry emailed and WhatsApp opened.":"WhatsApp opened with your enquiry. Please tap Send to submit it.");
+ e.currentTarget.reset();
+});
+let selectedStudent=null;
+async function startPayment(student,amount){
+ try{
+  const orderRes=await fetch("/api/create-order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...student,amount})});
+  const order=await orderRes.json();if(!orderRes.ok)throw new Error(order.error||"Could not start payment.");
+  if(!window.Razorpay)throw new Error("Payment checkout did not load. Refresh and try again.");
+  const checkout=new Razorpay({key:order.keyId,amount:order.amount,currency:order.currency,name:"EduSpark",description:student.course,order_id:order.orderId,prefill:{name:student.name,email:student.email,contact:student.phone},theme:{color:"#7158e8"},
+   handler:async response=>{
+    const verify=await fetch("/api/verify-payment",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...response,student})});
+    const result=await verify.json();
+    if(!verify.ok)throw new Error(result.error||"Payment verification needs support.");
+    toast(result.message||"Payment confirmed. Check your email for class details.");
+    if(result.zoomJoinUrl)window.open(result.zoomJoinUrl,"_blank","noopener");
+   }});
+  checkout.open();
+ }catch(err){toast(err.message)}
+}
+window.eduSparkStartPayment=startPayment;
+
+$("#pstart").min=new Date().toISOString().slice(0,10);
+$("#pstart").setAttribute("min",new Date().toISOString().slice(0,10));
+document.querySelectorAll("[data-select-plan]").forEach(a=>a.addEventListener("click",()=>$("#pplan").value=a.dataset.selectPlan));
+$("#payForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const data=Object.fromEntries(new FormData(e.currentTarget).entries());
+ const prices={Monthly:1999,Quarterly:5499};
+ const date=data.startDate;
+ const localStart=new Date(`${date}T${data.startTime}:00+05:30`).toISOString();
+ const student={name:data.name,email:data.email,phone:data.phone,course:data.course,plan:data.plan,startTime:localStart};
+ if(!confirm(`Proceed to Razorpay checkout for ₹${prices[data.plan].toLocaleString("en-IN")} (${data.plan})?`))return;
+ await startPayment(student,prices[data.plan]);
+});
+</script>
+</body></html>
